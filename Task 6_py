@@ -1,0 +1,37 @@
+from collections import deque
+
+# Graph
+graph = {
+    'A': ['B', 'C'],
+    'B': ['A', 'D', 'E'],
+    'C': ['A', 'F'],
+    'D': ['B'],
+    'E': ['B'],
+    'F': ['C']
+}
+
+# Function to find shortest path using BFS
+def shortest_path(graph, start, goal):
+    visited = set()
+    queue = deque([[start]])
+
+    while queue:
+        path = queue.popleft()
+        vertex = path[-1]
+
+        if vertex == goal:
+            return path
+
+        if vertex not in visited:
+            visited.add(vertex)
+
+            for neighbor in graph[vertex]:
+                new_path = list(path)
+                new_path.append(neighbor)
+                queue.append(new_path)
+
+# Find shortest path
+path = shortest_path(graph, 'A', 'F')
+
+print("Shortest path from A to F:")
+print(" -> ".join(path))

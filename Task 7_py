@@ -1,0 +1,47 @@
+# Graph
+graph = {
+    'A': ['B', 'C'],
+    'B': ['A', 'D', 'E'],
+    'C': ['A', 'F'],
+    'D': ['B'],
+    'E': ['B'],
+    'F': ['C']
+}
+
+# Number of vertices
+vertices = len(graph)
+
+# Number of edges
+edges = sum(len(neighbors) for neighbors in graph.values()) // 2
+
+print("Number of vertices:", vertices)
+print("Number of edges:", edges)
+
+# Degree of each vertex
+print("Degree of each vertex:")
+for vertex in graph:
+    print(f"{vertex}: {len(graph[vertex])}")
+
+# Check connectivity using BFS
+from collections import deque
+
+def is_connected(graph, start):
+    visited = set()
+    queue = deque([start])
+
+    while queue:
+        vertex = queue.popleft()
+
+        if vertex not in visited:
+            visited.add(vertex)
+            for neighbor in graph[vertex]:
+                queue.append(neighbor)
+
+    return len(visited) == len(graph)
+
+if is_connected(graph, 'A'):
+    print("The graph is connected.")
+else:
+    print("The graph is not connected.")
+
+print("The graph is undirected.")

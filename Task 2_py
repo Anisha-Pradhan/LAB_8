@@ -1,0 +1,36 @@
+class Graph:
+    def __init__(self):
+        self.graph = {}
+
+    # Function to add a vertex
+    def add_vertex(self, vertex):
+        if vertex not in self.graph:
+            self.graph[vertex] = []
+
+    # Function to add an edge
+    def add_edge(self, v1, v2):
+        if v1 in self.graph and v2 in self.graph:
+            self.graph[v1].append(v2)
+            self.graph[v2].append(v1)
+
+    # Function to display the graph
+    def display(self):
+        print("Graph Representation:")
+        for vertex in self.graph:
+            print(vertex, "->", self.graph[vertex])
+
+# Create graph object
+g = Graph()
+
+# Add vertices
+vertices = ['A', 'B', 'C', 'D']
+for v in vertices:
+    g.add_vertex(v)
+
+# Add edges
+g.add_edge('A', 'B')
+g.add_edge('A', 'C')
+g.add_edge('B', 'D')
+
+# Display graph
+g.display()
